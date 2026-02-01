@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ Ma carte personnelle du désir | Lidy Williams Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --gold:#D4AF37; --gold-light:rgba(212,175,55,0.15); --gold-dark:#B8962E;
+            --red:#E21D1B; --red-dark:#8B0000; --red-light:#C41E3A;
+            --black:#1a1a1a; --white:#ffffff; --cream:#FFF8E7; --light-gray:#f8f8f8;
+            --green:#2E7D32; --green-light:#4CAF50;
+            --bg:var(--light-gray); --card-bg:var(--white); --card-border:#eee;
+            --text:var(--black); --text-muted:#888; --input-border:#e0e0e0;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Open Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; transition:background 0.4s,color 0.4s; }
+
+        body.dark-mode { --bg:#121212; --card-bg:#1e1e1e; --card-border:#333; --text:#e0e0e0; --text-muted:#999; --input-border:#444; --cream:#2a1f1f; --light-gray:#1a1a1a; }
+        body.dark-mode .header { background:#0a0a0a; }
+        body.dark-mode .exercise-header { background:linear-gradient(135deg,#8B6914 0%,#6b4f10 100%) !important; color:#f0e0b0 !important; }
+        body.dark-mode .exercise-header.green-hdr { background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 100%) !important; }
+        body.dark-mode .exercise-header.red-hdr { background:linear-gradient(135deg,#7f0000 0%,#b71c1c 100%) !important; }
+        body.dark-mode textarea { background:#2a2a2a; color:#e0e0e0; border-color:var(--input-border); }
+        body.dark-mode .checkbox-item,.dark-mode .radio-item { background:#2a2a2a; color:#e0e0e0; }
+        body.dark-mode .footer { background:linear-gradient(135deg,#3a0a0a 0%,#5a1010 50%,#3a0a0a 100%); }
+        body.dark-mode .modal-content { background:#1e1e1e; color:#e0e0e0; }
+        body.dark-mode .chart-box { background:#1e1e1e; }
+        body.dark-mode .quote-section { background:linear-gradient(135deg,#2a1f1f 0%,#1e1e1e 100%); }
+        body.dark-mode .progress-track { background:#333; }
+        body.dark-mode .suggestion-chip { background:#333; color:#e0e0e0; border-color:#555; }
+        body.dark-mode .suggestion-chip:hover { background:#444; }
+        body.dark-mode .suggestion-chip.added { background:#2a3a2a; }
+        body.dark-mode .compare-card { background:#2a2a2a; }
+        body.dark-mode .share-box { background:linear-gradient(135deg,#2a1f1f 0%,#1e1e1e 100%); }
+        body.dark-mode .section-nav-btn { background:#2a2a2a; color:#e0e0e0; }
+        body.dark-mode .accordion-header { background:#2a2a2a; color:#e0e0e0; }
+        body.dark-mode .need-slider-track { background:#333; }
+
+        .header {
+            background:var(--black); color:var(--white); padding:12px 20px;
+            display:flex; justify-content:space-between; align-items:center; gap:10px;
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            box-shadow:0 2px 20px rgba(0,0,0,0.3); flex-wrap:wrap;
+        }
+        .logo { flex-shrink:0; }
+        .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .header-btn {
+            background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.3);
+            padding:6px 14px; border-radius:20px; cursor:pointer; font-size:0.85rem;
+            font-family:inherit; transition:all 0.3s; white-space:nowrap;
+        }
+        .header-btn:hover { background:rgba(255,255,255,0.1); }
+        .header-btn.gold { background:var(--gold); color:var(--black); border-color:var(--gold); font-weight:600; }
+        .header-btn.gold:hover { background:var(--white); }
+
+        main { margin-top:70px; }
+        .section-inner { max-width:900px; margin:0 auto; padding:40px 30px; }
+
+        .tool-hero {
+            background:linear-gradient(135deg,#8B0000 0%,var(--red) 40%,#C41E3A 100%);
+            color:var(--white); padding:50px 40px; text-align:center; position:relative; overflow:hidden;
+        }
+        .tool-hero::before { content:""; position:absolute; top:-50%; right:-20%; width:400px; height:400px; background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%); border-radius:50%; }
+        .tool-hero::after { content:""; position:absolute; bottom:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--gold) 0%,var(--red) 50%,var(--gold) 100%); }
+        .tool-hero h1 { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--white); margin-bottom:12px; position:relative; z-index:1; }
+        .tool-hero .subtitle { font-family:'Great Vibes',cursive; font-size:1.5rem; color:var(--gold); position:relative; z-index:1; }
+        .tool-hero p.description { max-width:700px; margin:15px auto 0; opacity:0.95; font-size:1.05rem; position:relative; z-index:1; }
+
+        /* PARTNER TOGGLE */
+        .partner-toggle { display:flex; background:var(--card-bg); border:2px solid var(--gold); border-radius:25px; overflow:hidden; margin-bottom:15px; width:fit-content; }
+        .partner-btn { padding:10px 22px; border:none; background:transparent; color:var(--text); font-weight:600; cursor:pointer; font-family:inherit; font-size:0.9rem; transition:all 0.3s; }
+        .partner-btn.active { background:var(--gold); color:var(--black); }
+        .partner-btn:hover:not(.active) { background:var(--gold-light); }
+        .compare-btn { padding:10px 22px; border:none; background:transparent; color:var(--text); font-weight:600; cursor:pointer; font-family:inherit; font-size:0.9rem; transition:all 0.3s; border-left:2px solid var(--gold); }
+        .compare-btn.active { background:var(--red); color:white; }
+        .compare-btn:hover:not(.active) { background:rgba(226,29,27,0.1); }
+
+        /* PROGRESS */
+        .progress-container { margin-bottom:15px; }
+        .progress-label { display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px; color:var(--text-muted); }
+        .progress-track { height:10px; background:#e0e0e0; border-radius:5px; overflow:hidden; }
+        .progress-fill { height:100%; border-radius:5px; transition:width 0.6s ease; background:linear-gradient(90deg,var(--gold),var(--red)); }
+
+        /* SECTION NAV */
+        .section-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
+        .section-nav-btn { padding:8px 14px; border:2px solid var(--gold); border-radius:20px; background:var(--card-bg); color:var(--text); font-weight:600; cursor:pointer; font-family:inherit; font-size:0.8rem; transition:all 0.3s; position:relative; }
+        .section-nav-btn:hover { background:var(--gold-light); }
+        .section-nav-btn.active { background:var(--gold); color:var(--black); }
+        .section-nav-btn .nav-check { position:absolute; top:-4px; right:-4px; width:16px; height:16px; border-radius:50%; background:#4CAF50; color:white; font-size:0.55rem; display:none; align-items:center; justify-content:center; font-weight:700; }
+        .section-nav-btn .nav-check.show { display:flex; }
+
+        /* EXERCISE BOXES */
+        .exercise-box { background:var(--card-bg); border-radius:16px; margin:20px 0; overflow:hidden; box-shadow:0 5px 25px rgba(0,0,0,0.08); border:1px solid var(--card-border); }
+        .exercise-header { padding:18px 22px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:all 0.3s; }
+        .exercise-header.green-hdr { background:linear-gradient(135deg,#4CAF50 0%,#2E7D32 100%); color:white; }
+        .exercise-header.red-hdr { background:linear-gradient(135deg,#f44336 0%,#c62828 100%); color:white; }
+        .exercise-header.gold-hdr { background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%); color:var(--black); }
+        .exercise-icon { font-size:1.8rem; }
+        .exercise-header h4 { font-family:'Playfair Display',serif; font-size:1.2rem; flex:1; margin:0; }
+        .accordion-arrow { font-size:1.2rem; transition:transform 0.3s; }
+        .accordion-arrow.open { transform:rotate(180deg); }
+        .exercise-content { padding:25px; display:none; }
+        .exercise-content.open { display:block; animation:fadeIn 0.3s ease; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+        /* QUOTE */
+        .quote-section { background:linear-gradient(135deg,var(--cream) 0%,var(--card-bg) 100%); border-left:4px solid var(--gold); padding:14px 18px; border-radius:0 10px 10px 0; margin-bottom:18px; font-style:italic; color:var(--text-muted); font-size:0.9rem; }
+
+        /* FORMS */
+        .form-group { margin-bottom:22px; }
+        .form-group label { display:block; font-weight:600; margin-bottom:8px; color:var(--text); font-size:0.95rem; }
+        textarea {
+            width:100%; padding:12px; border:2px solid var(--input-border); border-radius:10px;
+            font-family:inherit; font-size:1rem; transition:all 0.3s; resize:vertical; min-height:85px;
+            background:var(--card-bg); color:var(--text);
+        }
+        textarea:focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 4px var(--gold-light); }
+
+        .checkbox-group,.radio-group { display:flex; flex-direction:column; gap:10px; }
+        .checkbox-item,.radio-item { display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px 14px; background:var(--light-gray); border-radius:8px; transition:all 0.3s; }
+        .checkbox-item:hover,.radio-item:hover { background:var(--gold-light); }
+        .checkbox-item input,.radio-item input { display:none; }
+        .checkmark { width:22px; height:22px; border:2px solid #ccc; border-radius:5px; display:flex; align-items:center; justify-content:center; transition:all 0.3s; flex-shrink:0; }
+        .radio-item .checkmark { border-radius:50%; }
+        .checkbox-item input:checked + .checkmark,.radio-item input:checked + .checkmark { background:var(--gold); border-color:var(--gold); }
+        .checkbox-item input:checked + .checkmark::after,.radio-item input:checked + .checkmark::after { content:"\2713"; color:white; font-weight:bold; font-size:0.75rem; }
+
+        /* SUGGESTIONS */
+        .suggestions-container { margin-top:8px; }
+        .suggestions-toggle { background:none; border:none; color:var(--gold); cursor:pointer; font-size:0.85rem; font-weight:600; font-family:inherit; padding:4px 0; }
+        .suggestions-toggle:hover { text-decoration:underline; }
+        .suggestions-list { display:none; flex-wrap:wrap; gap:8px; margin-top:8px; }
+        .suggestions-list.show { display:flex; }
+        .suggestion-chip {
+            padding:5px 12px; border:1px solid var(--gold); border-radius:20px; font-size:0.82rem;
+            cursor:pointer; transition:all 0.3s; background:var(--card-bg); color:var(--text); font-family:inherit;
+        }
+        .suggestion-chip:hover { background:var(--gold-light); }
+        .suggestion-chip.added { background:var(--gold); color:var(--black); font-weight:600; }
+
+        /* NEED SLIDERS */
+        .need-item { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--light-gray); border-radius:10px; margin-bottom:10px; flex-wrap:wrap; }
+        .need-label { flex:1; min-width:200px; font-size:0.95rem; }
+        .need-slider-wrap { display:flex; align-items:center; gap:8px; }
+        .need-slider { width:120px; height:6px; -webkit-appearance:none; border-radius:3px; background:#e0e0e0; outline:none; cursor:pointer; }
+        .need-slider::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--gold); cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.2); }
+        .need-val { font-weight:700; color:var(--gold); min-width:28px; text-align:center; font-size:0.9rem; }
+
+        /* COMPARE */
+        .compare-section { display:none; }
+        .compare-section.show { display:block; }
+        .compare-card { background:var(--card-bg); border-radius:12px; padding:20px; margin-bottom:15px; border:1px solid var(--card-border); }
+        .compare-card h5 { font-family:'Playfair Display',serif; margin-bottom:10px; font-size:1.05rem; }
+        .compare-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:8px; }
+        .compare-col { font-size:0.9rem; }
+        .compare-col strong { display:block; margin-bottom:4px; }
+        .compare-match { background:linear-gradient(135deg,#e8f5e9,#c8e6c9); padding:14px; border-radius:10px; margin-bottom:15px; }
+        .compare-diff { background:linear-gradient(135deg,#fff3e0,#ffe0b2); padding:14px; border-radius:10px; margin-bottom:15px; }
+
+        /* SHARE BOX */
+        .share-box { background:linear-gradient(135deg,var(--cream) 0%,var(--card-bg) 100%); border:2px solid var(--gold); padding:22px; border-radius:12px; margin:20px 0; }
+        .share-box h4 { font-family:'Playfair Display',serif; margin-bottom:12px; color:var(--gold-dark); }
+
+        .chart-box { background:var(--card-bg); padding:20px; border-radius:16px; margin:20px 0; box-shadow:0 4px 15px rgba(0,0,0,0.05); }
+
+        .btn-action { width:100%; padding:13px; border:none; border-radius:10px; font-weight:600; font-size:0.95rem; cursor:pointer; transition:all 0.3s; font-family:inherit; margin-bottom:10px; }
+        .btn-gold { background:var(--gold); color:var(--black); }
+        .btn-gold:hover { background:var(--gold-dark); color:white; }
+        .btn-red { background:var(--red); color:white; }
+        .btn-red:hover { background:var(--red-dark); }
+        .action-buttons { display:flex; gap:10px; flex-wrap:wrap; margin-top:15px; }
+        .action-buttons .btn-action { flex:1; min-width:180px; }
+
+        .footer { background:linear-gradient(135deg,#8B0000 0%,var(--red) 50%,#C41E3A 100%); color:white; text-align:center; padding:25px; margin-top:40px; }
+        .footer a { color:var(--gold); text-decoration:none; }
+        .footer-logo { font-family:'Great Vibes',cursive; font-size:1.8rem; color:var(--gold); margin-bottom:6px; }
+
+        .save-status { position:fixed; bottom:25px; right:25px; background:var(--gold); color:var(--black); padding:12px 22px; border-radius:25px; font-weight:600; opacity:0; transform:translateY(20px); transition:all 0.3s; z-index:1001; box-shadow:0 5px 20px rgba(212,175,55,0.4); }
+        .save-status.show { opacity:1; transform:translateY(0); }
+
+        .modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center; }
+        .modal-overlay.show { display:flex; }
+        .modal-content { background:var(--card-bg); border-radius:16px; padding:35px; max-width:450px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+        .modal-content h3 { font-family:'Playfair Display',serif; margin-bottom:15px; }
+        .modal-content p { margin-bottom:20px; color:var(--text-muted); }
+        .modal-buttons { display:flex; gap:10px; justify-content:center; }
+        .modal-buttons button { padding:10px 25px; border-radius:8px; font-weight:600; cursor:pointer; font-family:inherit; border:none; font-size:0.95rem; }
+
+        @media (max-width:768px) {
+            .header { padding:10px 12px; }
+            .tool-hero { padding:35px 18px; }
+            .tool-hero h1 { font-size:1.5rem; }
+            .section-inner { padding:20px 12px; }
+            .exercise-content { padding:18px 12px; }
+            textarea { font-size:16px !important; }
+            .compare-row { grid-template-columns:1fr; }
+            .action-buttons { flex-direction:column; }
+            .action-buttons .btn-action { min-width:auto; }
+            .need-item { flex-direction:column; align-items:flex-start; }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAYAAABpYH0BAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAARbElEQVR42u2ae5RdVX3HP3ufx33PvZOZySSZPCcvEiBAEkKCSDACUcTwEKkvRFm1usBHW5XqWvW5qF1ia3FVW6sLq61YLVgUFFCKPA0JCZgSCCGBvGaSTDKvO3fuzJ17zzn71z/OuWdmkskDRKNdPWvdeZy9z977fPfv9/19f799FSCc5KWi3/Iq+6pj9D3pBfwBXuq1Xr+aADQ5iWksFKIEc4xuGjB/zAAqIGPZ2CiGJcAzghz1qEIrcJQioTS+CCNiEBSuggatERGylsZCYQAj0BMEDJkgBFJBIKNzJrSFhyEwoJFxIKrocyqBtYDPn4wrOkrxg5YWvlBoYHsQsKNWwzoCfVspAoH3N+S5q7mROY7DvcMVQFicSHJ/azM3ZDL0WhaWUrTYmrlukqtzWdZm0uzzfXqCAD1mZ9+ay/PefCMveB6DgX8UDZxq97dfSecpyjBLQVodb9lCg4JpStGix05kaAK00jxSLvNCtRa3/URrPlYo8NiUVj5THOTbpQEsBIXi3sFBnq+OsDaT4ju1KnoMZAsSSaZaNo8Ml197LvpdAFhDUQPMMcNBeAXRy3hHWIpH6IYppdARr4lS1Izh1r4+kgjfasxhafhmsYiroCYB85wUDULMpgpFgPDnDXl6jM8jw2V0NO/v+9KviDDVKO+cyO0n6jeWs+qfQCRaiOIfBsps8X2+lMtxVjKFh2CheEc2x2OVkXgcg5C1bFa4Nk9UKqfUhfXvYtDR4CIn2R8UwmDg8fORKo1K+EA2iwisTqfxMTxTraCVQqL+56TTDCNs9/wI1FcXQdUfIoAnqxEnuv9MtcaICCsTNpa2WJtO8EC5HEc8AzTYNosSNh2+T6fnHZP/dKQK6mPrI37LmOf074MDX4UpvuLuB4KAMorJStFu26S1ZlO1FutJSykWJVPkjWJXEBBEbh6MmUxFPw0CAq7S1GRUdtV7znEcbK3YV/OpinlVwtge5bdoq0ROSTSrz1kRwRPBAfJaUTaKniCExxfDhbk8e6tVFqZSfH9o+AjKAK2IxfjF2SynJVzcSGJtr3lsGB5iluNyQTrLoKnhAVfmXHbUavy0NBDRycmDGAMoIq+BE56AbeTEfJRVioSCklHs8gN+XR3h3HSWF6ojnJFKccjzMRIwxbVZ3zM0TkhbhCJ8rpvg7Q05dnked5cGORz45JXF6zNp3l8ocDgw3DVYpKMW6oS0trg818DHW1r4l74+ykFw0iDGABYaMiQTDv2lYapjNNpry3InTomm2xYZYJfAZMfi+ZrHvGSS9mSCLcMVuv0an2tq5MlKBU8kFPMKREI3Xp3OcEEmw/cH+tlb8+LRe/C5u1QaZ1925HUVE/CfA/0sTae5qbmJr/f0MhQJ+hMFJ21FLHvxqkX8+9++h3dddm7YoCcAQU4uuqoJHVSOi6tRinnJFOuSaSwFj1ZH8AykteaAVwMjLEg6nJlMsdxN8o2BUujWkdUppXhvocDZqSR/39vD3pqHHevNEGhbKSwEWykU4IvgR5RlK8Uzw8PcVxrkxpZmcpaFOYngYteh2LK9k+pIjXPPaOMHP3OoRtHtVRFZDLQ6ql0mADulLc7JpEGE812LDiPcNlCi0/fGRdS8rfliUwsBwtJ0il7Pp2IC5rgJVqUybK1W+LdiMX7GP5KW6v9LyHRNtk1eKwaNodsPAMXWSoWKCbhhUiP3lcrsrI6glDomxdkmYtw9nd3s6OjltNktzJ89med27kdphYwpj8gYk44ziQlsst5PjhOUNWCpsKCwLJNlw/AIXyykmOo4XN3dS6fvxbJFR+LZEpipFR/u6SVva+a6LkkFh4OAr/b1UAoM090kTbYmpy1SGmwUNSUM+YayMYgIrbZLwbaoGANKQt4FigbKIuz2PX5YKnFRIslMy+bh4TJaK0TAHAGkDWBphR8EPPviAZYtmsby02fx3M79R6Gd1IqEVhhRcSYxPlMJTcxRCh1VYMZamhtlMlWJMhERpjoJAjH8VT7NtZkM67r7+OXQEHqMNFEqNJovNzfxw6EhOrwaHR48VxkBpTgvk6HFdiiLR8626Pc99pkagQhKa1wFBaVpsixSlkVvUGPDcI1hE72B0qQUtNo2DY7NQKVKEcO9rsOshgyTXE1PsRRFeTUORHusZTyzrYO3rz2Lcxa1ccfPLDw/GOeEOys+dlVY4Di8JZcjpTUaIa1tHh4eprMWplt9wB4RDsjoy/to9otGYVidydCeSCLAGY7LZEtxwPNZcaCLXt/HUip8+ahO6Ivw0cIk+g38R2kQK5IqGlACnZUKF+dzrDRJ7hjjwmFiHmbI3cDOIwNAXfKIoSKwp1aDWo25c9v4xFUXsvGZl9h14DBvWXwai9qncPtdj7FzT9dRLl0X5JJwXfnGZ6+Ve77xZ7J47jQBRGslYaBTcvbcNrng9DkyI5eVKY4tUxxbWm1bptq2JLUWFWpdcbWWrG1L0rIkEi9iKyWNriMFx5GpjiOzXEfaHEeubGiQmW4iXoOtlGgQa8y63jepIN9qaxNHadFR0I37W7ZkGrICyPmZrHyoqUWmOa6Akvmzp8ub3rhSFsyZIQrEisbWIEqF73XavFlyyYXLpbVlkiiFLD9zvrz46G3y8Q9cLmOx+ej1l8oTd3xSli2eFeISPR8DWAfqpneulke/9xF5z1tXCiCWVnHbje9eI0/e8Rey7tKlEiUG4yY59kcds22y48o1+cYJ2/KWlo8WCvKXyWx8Tx2x3rNOb5ev3fKhuH2q48gNza1SQMtnPnm9SG29PHTXV0RrHYNGBKDj2PLQnV8Sc+CncuWlqwSQH/zjx+TlJ26TOTNbRSkltm2JUojWWm69+W3y2RsvFye6R7gZo3aoFDy0YSelwRrnLZmB1ppgTBB5+Mnt9PQPc9HZs7Esa1zVRQHJhEtLUyMrzpzD525ax7VvXhFH4sZchk998HL+9No1KEIZoZXisFejU8EXzl7I+ZkUixJJzk6luSKf5325PAOFHJkPX8HffOo6pk5uCjMFpeLM6cJVZ/L2t65iUqEBreCg5/Hdvm6GEDb9ZjsvbtrKiqXzOOO0dkQErXUUEIRpU5vp7StSHhyiUg3pp21KEzXPp5DLhFmZhBRkjOHmW3/MLd/8OX5g4oAeA2ii0L599wH++uv3MWNKgUXtU8Zxxs69h+k41M+CWc3Mm9WCCCitINqOGdOaCYKA+bMn896rV3DRygWxQaXTSd617lwuW3PmuKREAdst4ZovXMdXPv8+8raNoxQv1jy+VuznIS3c+M6LuOFPLiKfT8dBxRhBK82a151OS2OWN71hKUbAsSyMCB5C16Ei9/7yabLNeda96bw4CIgIlmXRmM/RcaCHZMJF6RCKoaERXFvzzqtehwBBEGBpHRpJNO9Y/tNH6iStFXv29/HV7z3C2YtmxJMC5DJJdnf2kXBsXn/O3BiC+s4WGtL0FUsYgb7iEOXh6pihDf2lCuVy7Shp4wgMAANtTWyoVtg0PMT2kbDOl0HoKZbpHxjERAFBq/BsZfq0Fh7fuJ2hyghXXbYqjBkyWu5NuBZ337+eSt8gV65dSSLhEgQBItDaMolq1WO4UkVbGtsKofjxA5vQyuKSVQv5zEeuJp1MEBgTAayOX85SWmGMMHdGC1MmF3hk88vMnTkVPzCAYmpznp/+6jmK5RHOWzKLdDKJiaRAa1OeoeHQDSytsCyNdUQ2Y1karY/OuwWwELTnk1Q61oj1Op9lWViWjtdff372zMl870cP8dLuw6w+7zTmzWkLLTOaN5NO8fSWHazfvJ2zlsxl1bLFseXPnNZCx/7D8Xh1PfzdO3/F7Xc9geu6XHvZUv75lutZtXQ+JtKQdWOaEEBjQumw5YW9rFkxjzXL26l6PrOnT8GxLZyEzY69XWx7qYvZ05tYsrBt9LxkciOdB/vHC/6J05RjlGAF0aFgNhOdJ48p3gXG0JhvoFLx6O0f4N4HN9IypYnLLzl3XGXJsiyqtRp33/ckdtrlqjeHVuo6NtlsivLQMK5jH5UG3HLbnXz67+5i9/4+zlk8na988m189sYraG5swIiMVq4mSvW0DoXi/Y+/wAevOZ+VS6bj+wErz5lHd+8gAI//ZjeOVlywLHTjxoYsgTGUykMnzJWPV/V5JfWg9tlTmdnWwrKz5tNxsJ+h0iBXrl2BbdsEgYl43aCU4mcPbqT3QC+XvXEZmXSKSY15BsvDkbeEx1T1dSkUWivu+cVTXP+Jb3P7nesZqQVctnoBX/3UNbTPaEXGgHgUgPWgu/HZPXR2F3nH2qVMacqgUPQWw8rw5uf3sf9wiXNPn0EmlaC1OU/Xof7frhgoJ1/D0VozqZDh8Q1b2bWni5/cv4Gn/mcXy8+Zy7Il82IwxBgSCZe9HQd56IlnmbdwOheedwb5hhydB3uP2lClQOnQEy2t6S8O8rV/fYCbv3wXL3X2M6s1y803XEw2nYr764ksRClFV3eR517qIpGwaJ/ZQm9/iWqthmVpiqUhNm/roLUpyxtXLkZZFt39pZiIURPUY0S9ykLX+EMtgKmtk/C9gMO9RQZKZfr6B/j5g0+TachwxdqV4/alzod337ceMYb3v+sSCoUsh7p7x1l9mF2A5wUxTSilsC2LZ7bt5pZ/eoD+wRrtbQWWLp4Z8aGeuFpTN88nnt6Na9usPHMGew/2jQPg8ad3MVLzWLfmdPr7SuPM+rWsE45fV7jcBe1tdHb1hRYQSYx7H3yKvkNFLr94OdlsOmbWepB78NFn2LWzk4svPItqZQTfD2LloQDfD8g3ZFg4f0Zs5SKCH8mY7S938uxL+0kkbCblU8c/VJLofGDz83vpH6zQUxyiPBSeigXRgrbu6ORwX5nuvkG6eouoMUm2ESEIDCaQI9LSIIroY7VnaPVhf0M9v6+/eNgWEBgT35va2sjejoNhjh0EoBQ7Xu7k0Y3bWLiwjQvOPXO0SGvCje3tG+DXm15kb+chtr6wK4zq9bUawfcD0qkE99x+M+++6kKMMeHmKIWJ8Ei5NqDYua8n3qBjABiafnl4hC0v7mfT8x2xAdXbqjWPp7cdYPPzneO0Yqi/bBrzGTKZxLjgVGjIkM+lSLg2qYRLLpMik05i2RaFhgyFfIZU0iWVdMll02TTSVzHoTGfpakxR80LmD1jCp5nqHk+OhK/dbl0zwObcJsLfOC6S1EKbNuOvUIpuOe/n+K/7ttIYExMN9lMkkRjlnxDhoOH+rjp09/mQ9ddwqWrl8TSRQQue8PZrFjSznd+sonnd+4PgTVyvO/GhBnGvq4Bdnd0M1L1RuukkSt2Hiqxq6Ob4Uo1ZhMRhWM7FMsjbNq6j+0vH4xe0gal2Lmnm3QyQfvMVubNns6s6c10HS7i+Ybtu7twnQTzZk5lfvs02mdNo+twP0OVGlu27eHhJ7bS0JBjX+chBkpDR0XvzoP9WNWAjgM9rN/0IoExFIuDsdfs3tvF5i0vU615cYrmJJJ0dxX5xaO/oadvgF37DvHw+m2sPu90prVOIpdOsHzJHObPnMw3f/Q4Dzy2Na4w/ZZfb5v4UYXi1JzrvZpXOfoZHSUToSe5uLam5gdUo/OVI0tZJ5w1dAFhIvl2rDalVJywm4iDLMtCa0UQBKHpW1bMt0FgoixFx+SutUJrK1ysCEorfD/AsqyYC5UKx6sTvuM4YbqnRl8vTN1k1G+OAEBrFXH7aI6ro2JF3XLHnhEZI6/sYP24wvcYbSHxyzjdFgRBvbYZgxcEQSx86y41Gs0Vvu+PboootNYxgGMrMpZlxfl4rVaLxgyiTQvnjl39iDUbI+EB/DgtLBP2O+Vf7QgJWSICNqOWEYGhlMK27aP6n0gijR3naE/43b7i7wVAYwyO48Tg+H4YQR3Hwff9GCTP88Yk9wbXdeNn6nJmrLyp/22Mwff9+PkgCHBdFyC+94fEvK/d5Mc5LvxjuU4pgP8XLv3/EPx21/8CQEV+7IL18f4AAAAASUVORK5CYII=" alt="Lidy Williams Coaching" style="height:36px;display:block;"></div>
+    <div class="header-right">
+        <button class="header-btn" onclick="toggleDarkMode()" id="darkModeBtn">🌙</button>
+        <button class="header-btn gold" onclick="saveAllData()">💾 Sauvegarder</button>
+    </div>
+</header>
+<div id="saveStatus" class="save-status">✓ Sauvegardé !</div>
+
+<main>
+<div class="tool-hero">
+    <h1>🗺️ Ma carte personnelle du désir</h1>
+    <div class="subtitle">Cartographier ce qui vous anime</div>
+    <p class="description">Une cartographie complète pour mieux vous connaître et communiquer avec votre partenaire sur ce qui éveille et ce qui éteint votre désir.</p>
+</div>
+
+<div class="section-inner">
+    <!-- PARTNER TOGGLE -->
+    <div class="partner-toggle">
+        <button class="partner-btn active" id="partnerABtn" onclick="switchPartner('A')">❤️ Partenaire A</button>
+        <button class="partner-btn" id="partnerBBtn" onclick="switchPartner('B')">💙 Partenaire B</button>
+        <button class="compare-btn" id="compareBtn" onclick="toggleCompare()">🔍 Comparer</button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-container" id="progressWrap">
+        <div class="progress-label"><span>Ma carte du désir</span><span id="progressPct">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+    </div>
+
+    <!-- SECTION NAV -->
+    <div class="section-nav" id="sectionNav"></div>
+
+    <!-- FORM SECTIONS (shown when NOT comparing) -->
+    <div id="formSections"></div>
+
+    <!-- RADAR CHART -->
+    <div class="chart-box" id="radarBox">
+        <h4 style="font-family:'Playfair Display',serif;margin-bottom:12px;">🕸️ Vue d'ensemble de votre carte</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:15px;">Basé sur le remplissage de chaque dimension.</p>
+        <div style="height:300px;position:relative;"><canvas id="radarChart"></canvas></div>
+    </div>
+
+    <!-- SHARE BOX -->
+    <div class="share-box" id="shareBox">
+        <h4>💌 À partager avec votre partenaire</h4>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">Résumé auto-généré de votre carte, prêt à lire ensemble :</p>
+        <div id="shareContent" style="font-size:0.95rem;line-height:1.7;"></div>
+    </div>
+
+    <!-- COMPARE SECTION -->
+    <div class="compare-section" id="compareSection"></div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+        <button class="btn-action btn-gold" onclick="exportPDF()">📄 Exporter en PDF</button>
+        <button class="btn-action btn-red" onclick="showResetModal()">🗑️ Réinitialiser</button>
+    </div>
+</div>
+</main>
+
+<div class="footer">
+    <div class="footer-logo">Lidy Williams Coaching</div>
+    <p>© 2025 Lidy Williams Coaching — Tous droits réservés</p>
+    <p style="margin-top:6px;"><a href="https://www.lidywilliams-coaching.com" target="_blank">www.lidywilliams-coaching.com</a></p>
+</div>
+
+<div class="modal-overlay" id="resetModal">
+    <div class="modal-content">
+        <h3>🗑️ Réinitialiser les données ?</h3>
+        <p>Cette action effacera toutes vos réponses (partenaire actuel).</p>
+        <div class="modal-buttons">
+            <button style="background:#eee;color:#333;" onclick="closeResetModal()">Annuler</button>
+            <button style="background:var(--red);color:white;" onclick="confirmReset()">Réinitialiser</button>
+        </div>
+    </div>
+</div>
+<script>
+var STORE_KEY = "lidy_carte_desir_v2";
+var radarChart = null;
+
+var SECTIONS = [
+    {id:"eveille",title:"Ce qui \u00C9VEILLE mon d\u00e9sir",icon:"\uD83D\uDD25",hdrClass:"green-hdr",
+     quote:"\u00AB Nommer ce qui nous ouvre, c\u2019est d\u00e9j\u00e0 s\u2019offrir la permission de le vivre. \u00BB",
+     fields:[
+        {type:"textarea",key:"emo_positif",label:"\uD83D\uDC9A Contexte \u00C9MOTIONNEL favorable",ph:"Complicit\u00e9, l\u00e9g\u00e8ret\u00e9, connexion, rires partag\u00e9s...",
+         sugs:["Complicit\u00e9","Rires partag\u00e9s","Se sentir admir\u00e9(e)","Moment de tendresse","Retrouvailles apr\u00e8s absence","Se sentir \u00e9cout\u00e9(e)"]},
+        {type:"textarea",key:"phys_positif",label:"\uD83D\uDCAA Contexte PHYSIQUE favorable",ph:"Repos, \u00e9nergie, apr\u00e8s le sport...",
+         sugs:["Apr\u00e8s le sport","Bien repos\u00e9(e)","Apr\u00e8s un bain","En vacances","Se sentir beau/belle","Matin au r\u00e9veil"]},
+        {type:"textarea",key:"env_positif",label:"\uD83C\uDFE0 Contexte ENVIRONNEMENTAL favorable",ph:"Ambiance tamis\u00e9e, musique...",
+         sugs:["Bougies allum\u00e9es","Musique douce","Maison rang\u00e9e","Chambre d\u2019h\u00f4tel","Sans les enfants","En nature"]},
+        {type:"textarea",key:"mental_positif",label:"\uD83E\uDDE0 Contexte MENTAL favorable",ph:"Disponibilit\u00e9, esprit l\u00e9ger...",
+         sugs:["Week-end sans agenda","Pas de deadline","Esprit l\u00e9ger","Bonne nouvelle","Vacances","Apr\u00e8s m\u00e9ditation"]},
+        {type:"textarea",key:"relation_positif",label:"\uD83D\uDC91 Contexte RELATIONNEL favorable",ph:"Apr\u00e8s une bonne conversation...",
+         sugs:["Apr\u00e8s un t\u00eate-\u00e0-t\u00eate","Quand on a ri ensemble","Sans conflit r\u00e9cent","Apr\u00e8s un compliment","Sortie en amoureux","Projet commun"]}
+    ]},
+    {id:"eteint",title:"Ce qui \u00C9TEINT mon d\u00e9sir",icon:"\u2744\uFE0F",hdrClass:"red-hdr",
+     quote:"\u00AB Conna\u00eetre ses freins, c\u2019est d\u00e9j\u00e0 les d\u00e9samorcer. \u00BB",
+     fields:[
+        {type:"textarea",key:"emo_negatif",label:"\uD83D\uDC94 Ce qui me ferme \u00C9MOTIONNELLEMENT",ph:"Tensions, disputes, sentiment de rejet...",
+         sugs:["Dispute r\u00e9cente","Sentiment de rejet","Distance \u00e9motionnelle","Critiques","Solitude dans le couple","Manque d\u2019attention"]},
+        {type:"textarea",key:"phys_negatif",label:"\uD83D\uDE34 Ce qui me bloque PHYSIQUEMENT",ph:"Fatigue, maladie, douleur...",
+         sugs:["Fatigue chronique","Mal de t\u00eate","Mauvaise image corporelle","Insomnie","Douleur physique","Maladie"]},
+        {type:"textarea",key:"env_negatif",label:"\uD83C\uDFEA Ce qui me coupe ENVIRONNEMENTALEMENT",ph:"D\u00e9sordre, enfants, manque d\u2019intimit\u00e9...",
+         sugs:["D\u00e9sordre dans la chambre","Enfants \u00e0 proximit\u00e9","Lumi\u00e8re crue","T\u00e9l\u00e9phone qui sonne","Bruit","Manque d\u2019intimit\u00e9"]},
+        {type:"textarea",key:"mental_negatif",label:"\uD83E\uDD2F Ce qui me coupe MENTALEMENT",ph:"Pr\u00e9occupations, stress, charge mentale...",
+         sugs:["Stress au travail","Charge mentale","Pression financi\u00e8re","Anxi\u00e9t\u00e9","Probl\u00e8me non r\u00e9solu","To-do list interminable"]},
+        {type:"textarea",key:"relation_negatif",label:"\uD83D\uDCA2 Ce qui me coupe RELATIONNELLEMENT",ph:"Conflit non r\u00e9solu, manque de tendresse...",
+         sugs:["Conflit non r\u00e9solu","Paroles blessantes","Indiff\u00e9rence","Manque de tendresse","Routine sans surprises","Se sentir invisible"]}
+    ]},
+    {id:"type",title:"Mon type de d\u00e9sir",icon:"\u26A1",hdrClass:"gold-hdr",
+     quote:"\u00AB Il n\u2019y a pas de bon ou mauvais type de d\u00e9sir \u2014 seulement le v\u00f4tre. \u00BB",
+     fields:[
+        {type:"radio",key:"type_desir",label:"Je fonctionne plut\u00f4t en :",options:[
+            {value:"spontane",label:"\u26A1 D\u00e9sir spontan\u00e9 \u2014 Il surgit de lui-m\u00eame"},
+            {value:"reactif",label:"\uD83C\uDF0A D\u00e9sir r\u00e9actif \u2014 Il \u00e9merge en r\u00e9ponse \u00e0 un contexte"},
+            {value:"mixte",label:"\uD83D\uDD04 Mixte \u2014 \u00C7a d\u00e9pend des moments"}
+        ]},
+        {type:"textarea",key:"type_implications",label:"Ce que cela implique pour notre couple...",ph:"Comment adapter notre intimit\u00e9 \u00e0 mon fonctionnement..."}
+    ]},
+    {id:"sensoriel",title:"Mes pr\u00e9f\u00e9rences sensorielles",icon:"\u2728",hdrClass:"gold-hdr",
+     quote:"\u00AB Le corps a sa propre intelligence. Apprenez \u00e0 l\u2019\u00e9couter. \u00BB",
+     fields:[
+        {type:"textarea",key:"zones",label:"\u270B\uFE0F Mes zones \u00e9rog\u00e8nes (hors g\u00e9nitalit\u00e9)",ph:"Nuque, dos, int\u00e9rieur des cuisses...",
+         sugs:["Nuque","Bas du dos","Int\u00e9rieur des cuisses","Oreilles","Poignets","Ventre","Pieds","Lobe d\u2019oreille"]},
+        {type:"checkboxes",key:"toucher",label:"Types de toucher que j\u2019appr\u00e9cie",options:[
+            {id:"leger",label:"Toucher l\u00e9ger, effleurant"},{id:"appuye",label:"Toucher appuy\u00e9, ferme"},
+            {id:"lent",label:"Caresses lentes et douces"},{id:"massage",label:"Massage profond"},
+            {id:"griffe",label:"Griffures l\u00e9g\u00e8res"},{id:"chaud",label:"Chaleur (mains chaudes, souffle)"},
+            {id:"froid",label:"Contrastes chaud/froid"},{id:"cheveux",label:"Caresses dans les cheveux"}
+        ]},
+        {type:"textarea",key:"ambiances",label:"\uD83C\uDFB5 Ambiances qui m\u2019ouvrent au d\u00e9sir",ph:"Musique douce, bougies, nature...",
+         sugs:["Musique douce","Bougies","Obscurit\u00e9","Plein air","Apr\u00e8s un bon repas","Draps propres"]},
+        {type:"textarea",key:"odeurs",label:"\uD83D\uDC43 Odeurs/parfums qui m\u2019attirent",ph:"Parfum du partenaire, huiles essentielles...",
+         sugs:["Parfum du/de la partenaire","Peau propre","Huiles essentielles","Vanille","Bois de santal","Linge frais"]}
+    ]},
+    {id:"histoire",title:"Mon histoire avec le d\u00e9sir",icon:"\uD83D\uDCAD",hdrClass:"gold-hdr",
+     quote:"\u00AB Comprendre d\u2019o\u00f9 l\u2019on vient \u00e9claire l\u00e0 o\u00f9 l\u2019on va. \u00BB",
+     fields:[
+        {type:"textarea",key:"histoire_messages",label:"Quels messages ai-je re\u00e7us sur le plaisir dans mon \u00e9ducation ?",ph:"Ce qu\u2019on m\u2019a appris..."},
+        {type:"textarea",key:"histoire_autorise",label:"Le plaisir m\u2019\u00e9tait-il autoris\u00e9, valoris\u00e9, ou r\u00e9prim\u00e9 ?",ph:"Votre rapport au plaisir..."},
+        {type:"textarea",key:"histoire_experiences",label:"Y a-t-il des exp\u00e9riences pass\u00e9es qui influencent encore mon d\u00e9sir ?",ph:"Ce qui vous a marqu\u00e9(e)..."},
+        {type:"textarea",key:"histoire_guerir",label:"Ce que j\u2019aimerais gu\u00e9rir ou transformer dans mon rapport au d\u00e9sir",ph:"Vos intentions de transformation..."}
+    ]},
+    {id:"besoins",title:"Mes besoins profonds li\u00e9s au d\u00e9sir",icon:"\u2764\uFE0F",hdrClass:"gold-hdr",
+     quote:"\u00AB Derri\u00e8re chaque d\u00e9sir se cache un besoin qui m\u00e9rite d\u2019\u00eatre entendu. \u00BB",
+     fields:[
+        {type:"needs",key:"besoins",label:"Cochez et \u00e9valuez l\u2019importance de chaque besoin (1\u20145) :",options:[
+            {id:"reconnaissance",label:"\uD83C\uDF1F Reconnaissance \u2014 Me sentir vu(e), appr\u00e9ci\u00e9(e)"},
+            {id:"securite",label:"\uD83D\uDEE1\uFE0F S\u00e9curit\u00e9 \u2014 Me sentir en confiance"},
+            {id:"jeu",label:"\uD83C\uDFAE Jeu \u2014 M\u2019amuser, sortir du quotidien"},
+            {id:"liberte",label:"\uD83E\uDD8B Libert\u00e9 \u2014 Me sentir libre d\u2019\u00eatre moi-m\u00eame"},
+            {id:"connexion",label:"\uD83D\uDC95 Connexion \u2014 Me sentir proche, li\u00e9(e)"},
+            {id:"validation",label:"\u2705 Validation \u2014 Me sentir d\u00e9sirable"},
+            {id:"tendresse",label:"\uD83E\uDD17 Tendresse \u2014 Recevoir de la douceur"},
+            {id:"passion",label:"\uD83D\uDD25 Passion \u2014 Vivre de l\u2019intensit\u00e9"},
+            {id:"abandon",label:"\uD83D\uDE0C Abandon \u2014 Pouvoir l\u00e2cher prise"},
+            {id:"controle",label:"\uD83D\uDC51 Contr\u00f4le \u2014 Pouvoir diriger, guider"}
+        ]},
+        {type:"textarea",key:"besoin_autres",label:"Autres besoins que mon d\u00e9sir exprime...",ph:"D\u2019autres besoins profonds..."}
+    ]}
+];
+
+var SECTION_QUOTES = {};
+SECTIONS.forEach(function(s){ SECTION_QUOTES[s.id] = s.quote; });
+
+/* ============================== STORE ============================== */
+function getStore() {
+    var s = localStorage.getItem(STORE_KEY);
+    if (s) return JSON.parse(s);
+    return { meta:{partner:"A",darkMode:false,openSections:[]}, data:{} };
+}
+function saveStore(store) { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+
+function migrateV1() {
+    var old = localStorage.getItem("lidy_carte_desir_v1");
+    if (!old) return;
+    var d = JSON.parse(old);
+    var store = getStore();
+    Object.keys(d).forEach(function(key) {
+        var nk = key.replace("carte_","");
+        store.data["A_" + nk] = d[key];
+    });
+    saveStore(store);
+    localStorage.removeItem("lidy_carte_desir_v1");
+}
+
+/* ============================== RENDER SECTIONS ============================== */
+function renderAllSections() {
+    var html = "";
+    SECTIONS.forEach(function(sec, idx) {
+        var isOpen = getStore().meta.openSections && getStore().meta.openSections.indexOf(sec.id) !== -1;
+        html += '<div class="exercise-box" id="section_' + sec.id + '">';
+        html += '<div class="exercise-header ' + sec.hdrClass + '" onclick="toggleAccordion(\'' + sec.id + '\')">';
+        html += '<div class="exercise-icon">' + sec.icon + '</div>';
+        html += '<h4>' + sec.title + '</h4>';
+        html += '<span class="accordion-arrow' + (isOpen ? ' open' : '') + '" id="arrow_' + sec.id + '">\u25BC</span>';
+        html += '</div>';
+        html += '<div class="exercise-content' + (isOpen ? ' open' : '') + '" id="content_' + sec.id + '">';
+
+        // Quote
+        html += '<div class="quote-section">' + sec.quote + '</div>';
+
+        // Fields
+        sec.fields.forEach(function(f) {
+            html += renderField(f, sec.id);
+        });
+
+        html += '</div></div>';
+    });
+    document.getElementById("formSections").innerHTML = html;
+}
+
+function renderField(f, secId) {
+    var html = '<div class="form-group">';
+    html += '<label>' + f.label + '</label>';
+
+    if (f.type === "textarea") {
+        html += '<textarea data-save="' + f.key + '" placeholder="' + (f.ph || '') + '"></textarea>';
+        if (f.sugs) {
+            html += '<div class="suggestions-container">';
+            html += '<button class="suggestions-toggle" onclick="toggleSugs(this)">💡 Voir des suggestions</button>';
+            html += '<div class="suggestions-list">';
+            f.sugs.forEach(function(s, i) {
+                html += '<span class="suggestion-chip" onclick="addSug(this,\'' + f.key + '\')">' + s + '</span>';
+            });
+            html += '</div></div>';
+        }
+    } else if (f.type === "radio") {
+        html += '<div class="radio-group">';
+        f.options.forEach(function(opt) {
+            html += '<label class="radio-item"><input type="radio" name="' + f.key + '" value="' + opt.value + '" data-save="' + f.key + '"><span class="checkmark"></span><span>' + opt.label + '</span></label>';
+        });
+        html += '</div>';
+    } else if (f.type === "checkboxes") {
+        html += '<div class="checkbox-group">';
+        f.options.forEach(function(opt) {
+            html += '<label class="checkbox-item"><input type="checkbox" data-save="' + f.key + '_' + opt.id + '"><span class="checkmark"></span><span>' + opt.label + '</span></label>';
+        });
+        html += '</div>';
+    } else if (f.type === "needs") {
+        f.options.forEach(function(opt) {
+            html += '<div class="need-item">';
+            html += '<span class="need-label">' + opt.label + '</span>';
+            html += '<div class="need-slider-wrap">';
+            html += '<input type="range" class="need-slider" min="0" max="5" value="0" data-save="besoin_' + opt.id + '" oninput="updateNeedVal(this)">';
+            html += '<span class="need-val" id="needVal_' + opt.id + '">0</span>';
+            html += '</div></div>';
+        });
+    }
+    html += '</div>';
+    return html;
+}
+
+function updateNeedVal(slider) {
+    var key = slider.getAttribute("data-save");
+    var id = key.replace("besoin_","");
+    var el = document.getElementById("needVal_" + id);
+    if (el) {
+        var v = parseInt(slider.value);
+        el.textContent = v > 0 ? v + "/5" : "0";
+        el.style.color = v > 0 ? "var(--gold)" : "var(--text-muted)";
+    }
+}
+
+/* ============================== SECTION NAV ============================== */
+function renderSectionNav() {
+    var html = "";
+    SECTIONS.forEach(function(sec) {
+        html += '<button class="section-nav-btn" onclick="scrollToSection(\'' + sec.id + '\')" id="navBtn_' + sec.id + '">';
+        html += sec.icon + ' ' + sec.title.split(' ')[sec.title.split(' ').length > 3 ? 3 : 0].substring(0,12);
+        html += '<span class="nav-check" id="navCheck_' + sec.id + '">\u2713</span>';
+        html += '</button>';
+    });
+    document.getElementById("sectionNav").innerHTML = html;
+}
+
+function scrollToSection(id) {
+    var el = document.getElementById("section_" + id);
+    if (el) {
+        // Open it if closed
+        var content = document.getElementById("content_" + id);
+        if (!content.classList.contains("open")) toggleAccordion(id);
+        el.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+}
+
+/* ============================== ACCORDION ============================== */
+function toggleAccordion(id) {
+    var content = document.getElementById("content_" + id);
+    var arrow = document.getElementById("arrow_" + id);
+    var isOpen = content.classList.toggle("open");
+    arrow.classList.toggle("open", isOpen);
+    // Save state
+    var store = getStore();
+    if (!store.meta.openSections) store.meta.openSections = [];
+    if (isOpen && store.meta.openSections.indexOf(id) === -1) store.meta.openSections.push(id);
+    else if (!isOpen) store.meta.openSections = store.meta.openSections.filter(function(s){return s!==id;});
+    saveStore(store);
+}
+
+/* ============================== SUGGESTIONS ============================== */
+function toggleSugs(btn) {
+    var list = btn.nextElementSibling;
+    list.classList.toggle("show");
+}
+function addSug(chip, key) {
+    var ta = document.querySelector('[data-save="' + key + '"]');
+    if (!ta) return;
+    var text = chip.textContent;
+    if (ta.value.indexOf(text) !== -1) return;
+    if (ta.value.trim()) ta.value += ", ";
+    ta.value += text;
+    chip.classList.add("added");
+    debounceSave();
+}
+
+/* ============================== SAVE / LOAD ============================== */
+var saveTimeout;
+function debounceSave() { clearTimeout(saveTimeout); saveTimeout = setTimeout(function(){ saveAllData(); }, 800); }
+
+function saveAllData() {
+    var store = getStore();
+    var p = store.meta.partner;
+    document.querySelectorAll("[data-save]").forEach(function(el) {
+        var key = el.getAttribute("data-save");
+        var sk = p + "_" + key;
+        if (el.type === "checkbox") store.data[sk] = el.checked;
+        else if (el.type === "radio") { if (el.checked) store.data[sk] = el.value; }
+        else store.data[sk] = el.value;
+    });
+    saveStore(store);
+    updateProgress();
+    updateSectionChecks();
+    updateRadarChart();
+    updateShareBox();
+    showSaveNotice();
+}
+
+function loadFormData() {
+    var store = getStore();
+    var p = store.meta.partner;
+    document.querySelectorAll("[data-save]").forEach(function(el) {
+        var key = el.getAttribute("data-save");
+        var sk = p + "_" + key;
+        var val = store.data[sk];
+        if (val !== undefined) {
+            if (el.type === "checkbox") el.checked = val;
+            else if (el.type === "radio") el.checked = (el.value === val);
+            else el.value = val;
+        } else {
+            if (el.type === "checkbox") el.checked = false;
+            else if (el.type === "radio") el.checked = false;
+            else if (el.type === "range") el.value = "0";
+            else el.value = "";
+        }
+    });
+    // Update need displays
+    document.querySelectorAll(".need-slider").forEach(function(s){ updateNeedVal(s); });
+    // Reset suggestion chips
+    document.querySelectorAll(".suggestion-chip").forEach(function(c){ c.classList.remove("added"); });
+}
+
+function showSaveNotice() {
+    var s = document.getElementById("saveStatus");
+    s.textContent = "\u2713 Sauvegard\u00e9 !";
+    s.classList.add("show");
+    setTimeout(function(){ s.classList.remove("show"); }, 2000);
+}
+
+/* ============================== PARTNER TOGGLE ============================== */
+function switchPartner(p) {
+    saveAllData();
+    var store = getStore();
+    store.meta.partner = p;
+    saveStore(store);
+    document.getElementById("partnerABtn").classList.toggle("active", p === "A");
+    document.getElementById("partnerBBtn").classList.toggle("active", p === "B");
+    document.getElementById("compareBtn").classList.remove("active");
+    document.getElementById("formSections").style.display = "block";
+    document.getElementById("radarBox").style.display = "block";
+    document.getElementById("shareBox").style.display = "block";
+    document.getElementById("compareSection").classList.remove("show");
+    document.getElementById("progressWrap").style.display = "block";
+    loadFormData();
+    updateProgress();
+    updateSectionChecks();
+    updateRadarChart();
+    updateShareBox();
+}
+
+/* ============================== PROGRESS ============================== */
+function updateProgress() {
+    var store = getStore();
+    var p = store.meta.partner;
+    var total = 0, filled = 0;
+    SECTIONS.forEach(function(sec) {
+        sec.fields.forEach(function(f) {
+            if (f.type === "textarea") {
+                total++;
+                var v = store.data[p + "_" + f.key];
+                if (v && v.trim()) filled++;
+            } else if (f.type === "radio") {
+                total++;
+                if (store.data[p + "_" + f.key]) filled++;
+            } else if (f.type === "needs") {
+                f.options.forEach(function(opt) {
+                    total++;
+                    var v = parseInt(store.data[p + "_besoin_" + opt.id]);
+                    if (v && v > 0) filled++;
+                });
+            } else if (f.type === "checkboxes") {
+                total++;
+                var any = false;
+                f.options.forEach(function(opt) {
+                    if (store.data[p + "_" + f.key + "_" + opt.id]) any = true;
+                });
+                if (any) filled++;
+            }
+        });
+    });
+    var pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function updateSectionChecks() {
+    var store = getStore();
+    var p = store.meta.partner;
+    SECTIONS.forEach(function(sec) {
+        var hasFill = false;
+        sec.fields.forEach(function(f) {
+            if (f.type === "textarea") {
+                var v = store.data[p + "_" + f.key];
+                if (v && v.trim()) hasFill = true;
+            } else if (f.type === "radio") {
+                if (store.data[p + "_" + f.key]) hasFill = true;
+            } else if (f.type === "needs") {
+                f.options.forEach(function(opt) {
+                    var v = parseInt(store.data[p + "_besoin_" + opt.id]);
+                    if (v && v > 0) hasFill = true;
+                });
+            } else if (f.type === "checkboxes") {
+                f.options.forEach(function(opt) {
+                    if (store.data[p + "_" + f.key + "_" + opt.id]) hasFill = true;
+                });
+            }
+        });
+        var check = document.getElementById("navCheck_" + sec.id);
+        if (check) check.classList.toggle("show", hasFill);
+    });
+}
+
+/* ============================== RADAR CHART ============================== */
+function updateRadarChart() {
+    var store = getStore();
+    var p = store.meta.partner;
+    var ctx = document.getElementById("radarChart").getContext("2d");
+    if (radarChart) radarChart.destroy();
+
+    // Compute fill score per section (0-100)
+    var labels = [], dataA = [], dataB = [];
+    SECTIONS.forEach(function(sec) {
+        labels.push(sec.icon + " " + sec.title.replace("Mon ","").replace("Mes ","").substring(0,18));
+        ["A","B"].forEach(function(partner) {
+            var total = 0, filled = 0;
+            sec.fields.forEach(function(f) {
+                if (f.type === "textarea") {
+                    total++; var v = store.data[partner + "_" + f.key]; if (v && v.trim()) filled++;
+                } else if (f.type === "radio") {
+                    total++; if (store.data[partner + "_" + f.key]) filled++;
+                } else if (f.type === "needs") {
+                    f.options.forEach(function(opt) { total++; var v = parseInt(store.data[partner + "_besoin_" + opt.id]); if (v && v > 0) filled++; });
+                } else if (f.type === "checkboxes") {
+                    total++; var any = false; f.options.forEach(function(opt) { if (store.data[partner + "_" + f.key + "_" + opt.id]) any = true; }); if (any) filled++;
+                }
+            });
+            var pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+            if (partner === "A") dataA.push(pct); else dataB.push(pct);
+        });
+    });
+
+    var datasets = [{
+        label:"\u2764\uFE0F Partenaire A",data:dataA,
+        backgroundColor:"rgba(233,30,99,0.15)",borderColor:"#E91E63",borderWidth:2,
+        pointBackgroundColor:"#E91E63",pointRadius:5
+    }];
+    // Add B if any data
+    var hasB = dataB.some(function(v){return v>0;});
+    if (hasB) {
+        datasets.push({
+            label:"\uD83D\uDC99 Partenaire B",data:dataB,
+            backgroundColor:"rgba(33,150,243,0.15)",borderColor:"#2196F3",borderWidth:2,
+            pointBackgroundColor:"#2196F3",pointRadius:5
+        });
+    }
+
+    radarChart = new Chart(ctx, {
+        type:"radar",
+        data:{labels:labels,datasets:datasets},
+        options:{responsive:true,maintainAspectRatio:false,
+            scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:25,display:false,callback:function(v){return v+"%";}},
+            grid:{color:"rgba(0,0,0,0.08)"},pointLabels:{font:{size:11}}}},
+            plugins:{legend:{position:"bottom"}}
+        }
+    });
+}
+
+/* ============================== COMPARE MODE ============================== */
+function toggleCompare() {
+    var btn = document.getElementById("compareBtn");
+    var isActive = btn.classList.toggle("active");
+    document.getElementById("partnerABtn").classList.remove("active");
+    document.getElementById("partnerBBtn").classList.remove("active");
+    document.getElementById("formSections").style.display = isActive ? "none" : "block";
+    document.getElementById("radarBox").style.display = isActive ? "none" : "block";
+    document.getElementById("shareBox").style.display = isActive ? "none" : "block";
+    document.getElementById("progressWrap").style.display = isActive ? "none" : "block";
+    document.getElementById("compareSection").classList.toggle("show", isActive);
+    if (isActive) buildComparison();
+}
+
+function buildComparison() {
+    var store = getStore();
+    var html = "";
+
+    html += '<h3 style="font-family:Playfair Display,serif;margin-bottom:20px;text-align:center;">\uD83D\uDD0D Comparaison des cartes A \u2764\uFE0F vs B \uD83D\uDC99</h3>';
+
+    // Radar compare
+    html += '<div class="chart-box"><h4 style="font-family:Playfair Display,serif;margin-bottom:12px;">\uD83D\uDD78\uFE0F Vue d\u2019ensemble compar\u00e9e</h4>';
+    html += '<div style="height:300px;position:relative;"><canvas id="compareRadar"></canvas></div></div>';
+
+    // Needs comparison
+    html += '<div class="compare-card"><h5>\u2764\uFE0F Besoins profonds \u2014 Comparaison</h5>';
+    var needsSec = SECTIONS.find(function(s){return s.id==="besoins";});
+    if (needsSec) {
+        var needField = needsSec.fields.find(function(f){return f.type==="needs";});
+        if (needField) {
+            html += '<div style="height:280px;position:relative;"><canvas id="compareNeeds"></canvas></div>';
+        }
+    }
+    html += '</div>';
+
+    // Per section comparison
+    SECTIONS.forEach(function(sec) {
+        html += '<div class="compare-card"><h5>' + sec.icon + ' ' + sec.title + '</h5>';
+        sec.fields.forEach(function(f) {
+            if (f.type === "textarea") {
+                var vA = store.data["A_" + f.key] || "";
+                var vB = store.data["B_" + f.key] || "";
+                if (vA.trim() || vB.trim()) {
+                    html += '<p style="font-weight:600;font-size:0.9rem;margin:10px 0 6px;">' + f.label + '</p>';
+                    html += '<div class="compare-row">';
+                    html += '<div class="compare-col"><strong style="color:#E91E63;">\u2764\uFE0F A</strong>' + (vA.trim() || '<em style="color:var(--text-muted);">Non rempli</em>') + '</div>';
+                    html += '<div class="compare-col"><strong style="color:#2196F3;">\uD83D\uDC99 B</strong>' + (vB.trim() || '<em style="color:var(--text-muted);">Non rempli</em>') + '</div>';
+                    html += '</div>';
+                }
+            } else if (f.type === "radio") {
+                var vA = store.data["A_" + f.key] || "";
+                var vB = store.data["B_" + f.key] || "";
+                if (vA || vB) {
+                    html += '<p style="font-weight:600;font-size:0.9rem;margin:10px 0 6px;">' + f.label + '</p>';
+                    var labA = "", labB = "";
+                    if (f.options) f.options.forEach(function(o){ if(o.value===vA) labA=o.label; if(o.value===vB) labB=o.label; });
+                    html += '<div class="compare-row">';
+                    html += '<div class="compare-col"><strong style="color:#E91E63;">\u2764\uFE0F A</strong>' + (labA || '<em>Non d\u00e9fini</em>') + '</div>';
+                    html += '<div class="compare-col"><strong style="color:#2196F3;">\uD83D\uDC99 B</strong>' + (labB || '<em>Non d\u00e9fini</em>') + '</div>';
+                    html += '</div>';
+                    if (vA && vB && vA === vB) html += '<div class="compare-match">\u2705 Vous fonctionnez de la m\u00eame fa\u00e7on !</div>';
+                    else if (vA && vB) html += '<div class="compare-diff">\uD83D\uDCA1 Fonctionnements diff\u00e9rents \u2014 \u00e0 discuter ensemble</div>';
+                }
+            } else if (f.type === "checkboxes") {
+                var common = [], onlyA = [], onlyB = [];
+                f.options.forEach(function(opt) {
+                    var a = store.data["A_" + f.key + "_" + opt.id];
+                    var b = store.data["B_" + f.key + "_" + opt.id];
+                    if (a && b) common.push(opt.label);
+                    else if (a) onlyA.push(opt.label);
+                    else if (b) onlyB.push(opt.label);
+                });
+                if (common.length || onlyA.length || onlyB.length) {
+                    html += '<p style="font-weight:600;font-size:0.9rem;margin:10px 0 6px;">' + f.label + '</p>';
+                    if (common.length) html += '<div class="compare-match">\u2705 <strong>En commun :</strong> ' + common.join(", ") + '</div>';
+                    if (onlyA.length) html += '<div class="compare-diff">\u2764\uFE0F <strong>Seulement A :</strong> ' + onlyA.join(", ") + '</div>';
+                    if (onlyB.length) html += '<div class="compare-diff">\uD83D\uDC99 <strong>Seulement B :</strong> ' + onlyB.join(", ") + '</div>';
+                }
+            }
+        });
+        html += '</div>';
+    });
+
+    document.getElementById("compareSection").innerHTML = html;
+
+    // Build compare charts
+    setTimeout(function(){ buildCompareCharts(store); }, 100);
+}
+
+function buildCompareCharts(store) {
+    // Radar
+    var ctx = document.getElementById("compareRadar");
+    if (ctx) {
+        var labels = [], dA = [], dB = [];
+        SECTIONS.forEach(function(sec) {
+            labels.push(sec.icon + " " + sec.title.substring(0,15));
+            ["A","B"].forEach(function(p) {
+                var t=0,f=0;
+                sec.fields.forEach(function(fd) {
+                    if (fd.type==="textarea") { t++; var v=store.data[p+"_"+fd.key]; if(v&&v.trim()) f++; }
+                    else if (fd.type==="radio") { t++; if(store.data[p+"_"+fd.key]) f++; }
+                    else if (fd.type==="needs") { fd.options.forEach(function(o){t++;var v=parseInt(store.data[p+"_besoin_"+o.id]);if(v&&v>0) f++;}); }
+                    else if (fd.type==="checkboxes") { t++; var a=false; fd.options.forEach(function(o){if(store.data[p+"_"+fd.key+"_"+o.id]) a=true;}); if(a) f++; }
+                });
+                if (p==="A") dA.push(t>0?Math.round(f/t*100):0); else dB.push(t>0?Math.round(f/t*100):0);
+            });
+        });
+        new Chart(ctx.getContext("2d"),{type:"radar",data:{labels:labels,datasets:[
+            {label:"A",data:dA,backgroundColor:"rgba(233,30,99,0.15)",borderColor:"#E91E63",borderWidth:2,pointBackgroundColor:"#E91E63",pointRadius:5},
+            {label:"B",data:dB,backgroundColor:"rgba(33,150,243,0.15)",borderColor:"#2196F3",borderWidth:2,pointBackgroundColor:"#2196F3",pointRadius:5}
+        ]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{display:false},pointLabels:{font:{size:11}}}},plugins:{legend:{position:"bottom"}}}});
+    }
+
+    // Needs bar chart
+    var ctx2 = document.getElementById("compareNeeds");
+    if (ctx2) {
+        var needsSec = SECTIONS.find(function(s){return s.id==="besoins";});
+        var needField = needsSec.fields.find(function(f){return f.type==="needs";});
+        var labels = [], dA = [], dB = [];
+        needField.options.forEach(function(opt) {
+            labels.push(opt.label.split(" \u2014 ")[0]);
+            dA.push(parseInt(store.data["A_besoin_" + opt.id]) || 0);
+            dB.push(parseInt(store.data["B_besoin_" + opt.id]) || 0);
+        });
+        new Chart(ctx2.getContext("2d"),{type:"bar",data:{labels:labels,datasets:[
+            {label:"\u2764\uFE0F A",data:dA,backgroundColor:"rgba(233,30,99,0.6)",borderRadius:6,barPercentage:0.8},
+            {label:"\uD83D\uDC99 B",data:dB,backgroundColor:"rgba(33,150,243,0.6)",borderRadius:6,barPercentage:0.8}
+        ]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,max:5,ticks:{stepSize:1}},y:{grid:{display:false}}},plugins:{legend:{position:"bottom"}}}});
+    }
+}
+
+/* ============================== SHARE BOX ============================== */
+function updateShareBox() {
+    var store = getStore();
+    var p = store.meta.partner;
+    var lines = [];
+
+    // Type de désir
+    var typeVal = store.data[p + "_type_desir"];
+    if (typeVal) {
+        var typeLabels = {spontane:"spontan\u00e9",reactif:"r\u00e9actif",mixte:"mixte"};
+        lines.push("\uD83D\uDCA1 Mon d\u00e9sir fonctionne plut\u00f4t de mani\u00e8re <strong>" + (typeLabels[typeVal] || typeVal) + "</strong>.");
+    }
+
+    // Top besoins
+    var needsSec = SECTIONS.find(function(s){return s.id==="besoins";});
+    var needField = needsSec.fields.find(function(f){return f.type==="needs";});
+    var topNeeds = [];
+    needField.options.forEach(function(opt) {
+        var v = parseInt(store.data[p + "_besoin_" + opt.id]) || 0;
+        if (v >= 4) topNeeds.push(opt.label.split(" \u2014 ")[0]);
+    });
+    if (topNeeds.length) lines.push("\u2764\uFE0F Mes besoins les plus forts : " + topNeeds.join(", ") + ".");
+
+    // Ce qui éveille (first non-empty)
+    var eveilleSec = SECTIONS.find(function(s){return s.id==="eveille";});
+    var eveilleTxt = "";
+    eveilleSec.fields.forEach(function(f) {
+        if (!eveilleTxt && f.type === "textarea") {
+            var v = store.data[p + "_" + f.key];
+            if (v && v.trim()) eveilleTxt = v.trim();
+        }
+    });
+    if (eveilleTxt) lines.push("\uD83D\uDD25 Ce qui \u00e9veille mon d\u00e9sir : " + eveilleTxt.substring(0,120) + (eveilleTxt.length > 120 ? "..." : "") + "");
+
+    // Ce qui éteint
+    var eteintSec = SECTIONS.find(function(s){return s.id==="eteint";});
+    var eteintTxt = "";
+    eteintSec.fields.forEach(function(f) {
+        if (!eteintTxt && f.type === "textarea") {
+            var v = store.data[p + "_" + f.key];
+            if (v && v.trim()) eteintTxt = v.trim();
+        }
+    });
+    if (eteintTxt) lines.push("\u2744\uFE0F Ce qui \u00e9teint mon d\u00e9sir : " + eteintTxt.substring(0,120) + (eteintTxt.length > 120 ? "..." : "") + "");
+
+    // Toucher prefs
+    var sensSec = SECTIONS.find(function(s){return s.id==="sensoriel";});
+    var touchField = sensSec.fields.find(function(f){return f.type==="checkboxes";});
+    var touchPrefs = [];
+    touchField.options.forEach(function(opt) {
+        if (store.data[p + "_toucher_" + opt.id]) touchPrefs.push(opt.label.toLowerCase());
+    });
+    if (touchPrefs.length) lines.push("\u2728 J\u2019appr\u00e9cie : " + touchPrefs.join(", ") + ".");
+
+    var content = document.getElementById("shareContent");
+    if (lines.length === 0) {
+        content.innerHTML = '<p style="color:var(--text-muted);font-style:italic;">Remplissez votre carte pour voir appara\u00eetre un r\u00e9sum\u00e9 ici.</p>';
+    } else {
+        content.innerHTML = lines.map(function(l){return '<p style="margin-bottom:8px;">' + l + '</p>';}).join("");
+    }
+}
+
+/* ============================== DARK MODE ============================== */
+function toggleDarkMode() {
+    var store = getStore();
+    store.meta.darkMode = !store.meta.darkMode;
+    saveStore(store);
+    applyDarkMode(store.meta.darkMode);
+}
+function applyDarkMode(on) {
+    document.body.classList.toggle("dark-mode", on);
+    document.getElementById("darkModeBtn").textContent = on ? "\u2600\uFE0F" : "\uD83C\uDF19";
+}
+
+/* ============================== PDF EXPORT ============================== */
+function exportPDF() {
+    var jsPDF = window.jspdf.jsPDF;
+    var doc = new jsPDF();
+    var store = getStore();
+    var p = store.meta.partner;
+    var y = 20, margin = 20, pageW = 170;
+
+    doc.setFont("helvetica","bold"); doc.setFontSize(18);
+    doc.setTextColor(212,175,55);
+    doc.text("Ma carte personnelle du desir - Partenaire " + p, margin, y); y += 14;
+
+    SECTIONS.forEach(function(sec) {
+        if (y > 250) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica","bold"); doc.setFontSize(13);
+        doc.setTextColor(226,29,27);
+        doc.text(sec.icon + " " + sec.title, margin, y); y += 8;
+
+        sec.fields.forEach(function(f) {
+            if (f.type === "textarea") {
+                var v = store.data[p + "_" + f.key];
+                if (v && v.trim()) {
+                    if (y > 265) { doc.addPage(); y = 20; }
+                    doc.setFont("helvetica","bold"); doc.setFontSize(10);
+                    doc.setTextColor(0,0,0);
+                    doc.text(f.label.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,""), margin, y); y += 5;
+                    doc.setFont("helvetica","normal");
+                    var lines = doc.splitTextToSize(v, pageW);
+                    doc.text(lines, margin, y); y += lines.length * 4 + 3;
+                }
+            } else if (f.type === "radio") {
+                var v = store.data[p + "_" + f.key];
+                if (v) {
+                    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(0,0,0);
+                    var lab = v;
+                    if (f.options) f.options.forEach(function(o){ if(o.value===v) lab=o.label.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,""); });
+                    doc.text("Type : " + lab, margin, y); y += 6;
+                }
+            } else if (f.type === "checkboxes") {
+                var checked = [];
+                f.options.forEach(function(opt) { if (store.data[p + "_" + f.key + "_" + opt.id]) checked.push(opt.label); });
+                if (checked.length) {
+                    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(0,0,0);
+                    doc.text(checked.join(", "), margin, y); y += 6;
+                }
+            } else if (f.type === "needs") {
+                var needLines = [];
+                f.options.forEach(function(opt) {
+                    var v = parseInt(store.data[p + "_besoin_" + opt.id]) || 0;
+                    if (v > 0) needLines.push(opt.label.split(" \u2014 ")[0].replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"") + " : " + v + "/5");
+                });
+                if (needLines.length) {
+                    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(0,0,0);
+                    needLines.forEach(function(nl) { doc.text(nl, margin, y); y += 5; });
+                    y += 2;
+                }
+            }
+        });
+        y += 4;
+    });
+
+    var pc = doc.internal.getNumberOfPages();
+    for (var pg = 1; pg <= pc; pg++) { doc.setPage(pg); doc.setFontSize(8); doc.setTextColor(150,150,150); doc.text("Lidy Williams Coaching - www.lidywilliams-coaching.com", margin, 290); }
+    doc.save("carte-desir-partenaire-" + p + ".pdf");
+}
+
+/* ============================== RESET ============================== */
+function showResetModal() { document.getElementById("resetModal").classList.add("show"); }
+function closeResetModal() { document.getElementById("resetModal").classList.remove("show"); }
+function confirmReset() {
+    var store = getStore();
+    var p = store.meta.partner;
+    Object.keys(store.data).forEach(function(k) { if (k.startsWith(p + "_")) delete store.data[k]; });
+    saveStore(store);
+    closeResetModal();
+    loadFormData();
+    updateProgress();
+    updateSectionChecks();
+    updateRadarChart();
+    updateShareBox();
+    var s = document.getElementById("saveStatus");
+    s.textContent = "Donn\u00e9es r\u00e9initialis\u00e9es !";
+    s.classList.add("show");
+    setTimeout(function(){ s.classList.remove("show"); s.textContent = "\u2713 Sauvegard\u00e9 !"; }, 2500);
+}
+
+/* ============================== AUTO-SAVE ============================== */
+document.addEventListener("input", function(e) {
+    if (e.target.hasAttribute("data-save")) { debounceSave(); }
+});
+document.addEventListener("change", function(e) {
+    if (e.target.hasAttribute("data-save")) { saveAllData(); }
+});
+
+/* ============================== INIT ============================== */
+document.addEventListener("DOMContentLoaded", function() {
+    migrateV1();
+    var store = getStore();
+    applyDarkMode(store.meta.darkMode);
+    document.getElementById("partnerABtn").classList.toggle("active", store.meta.partner === "A");
+    document.getElementById("partnerBBtn").classList.toggle("active", store.meta.partner === "B");
+
+    renderAllSections();
+    renderSectionNav();
+    loadFormData();
+    updateProgress();
+    updateSectionChecks();
+    updateRadarChart();
+    updateShareBox();
+});
+</script>
+</body>
+</html>
